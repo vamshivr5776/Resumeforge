@@ -1,0 +1,6 @@
+{
+  "name": "ResumeForge",
+  "description": "Futuristic, professional AI-powered resume builder, ATS analyzer, and career intelligence copilot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
