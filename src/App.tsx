@@ -45,10 +45,14 @@ export function App() {
     // Check initial user
     getCurrentUser().then((u) => {
       if (u) setCurrentUser(u);
+      else setIsAuthOpen(true);
     });
 
     const unsubscribe = subscribeToAuthChanges((u) => {
       setCurrentUser(u);
+      // show login when there is no user, hide when user signs in
+      if (u) setIsAuthOpen(false);
+      else setIsAuthOpen(true);
     });
 
     return () => {
@@ -112,7 +116,21 @@ export function App() {
         </div>
       </div>
 
-      <MobileFrame isDeviceFrameMode={isDeviceFrameMode}>
+      { !currentUser ? (
+        <div className="min-h-screen flex items-center justify-center p-6 bg-slate-950 text-slate-100">
+          <div className="w-full max-w-md">
+            <h1 className="text-2xl font-bold mb-4">Welcome — please sign in to ResumeForge</h1>
+            <AuthModal
+              isOpen={true}
+              onClose={() => setIsAuthOpen(false)}
+              currentUser={currentUser}
+              onUserChange={(u) => { setCurrentUser(u); setIsAuthOpen(false); }}
+              resume={resume}
+            />
+          </div>
+        </div>
+      ) : (
+        <MobileFrame isDeviceFrameMode={isDeviceFrameMode}>
         {/* Mobile App Header */}
         <MobileHeader
           resume={resume}
