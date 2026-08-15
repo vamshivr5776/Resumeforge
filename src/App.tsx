@@ -250,6 +250,7 @@ export function App() {
           resume={resume}
         />
       </MobileFrame>
+      ) }
     </>
   );
 }
